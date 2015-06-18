@@ -8,6 +8,8 @@
 
 ## 注册节点
 
+添加一个已经在运行的 redis 到数据库中; 此 API 不能启动 redis 进程
+
 URI: /nodes/add
 
 方式: POST Form
@@ -24,22 +26,9 @@ URI: /nodes/add
 
 ## 删除节点
 
+不再监视指定的节点, 此 API 不能结束进程; 指定的节点必须已经不在任何集群中
+
 URL: /nodes/del
-
-方式: POST Form
-
-参数
-
-* host: 节点地址
-* port: 节点端口 (整数)
-
-返回
-
-(无)
-
-## 重连节点
-
-URL: /nodes/fix
 
 方式: POST Form
 
@@ -84,56 +73,32 @@ URI: /cluster/launch
 
 (无)
 
-## 将空闲节点加入集群作为主节点
+## 添加代理
 
-URI: /cluster/join
+添加一个已经在运行的 redis-cerberus 到数据库中; 此 API 不能启动 cerberus 进程
+
+URI: /cluster/register_proxy
 
 方式: POST Form
 
 参数
 
-* host: 空闲节点的地址
-* port: 空闲节点的端口 (整数)
+* host: 代理的地址
+* port: 代理的端口 (整数)
 * cluster_id: 集群 ID (整数)
 
-返回
+## 移除代理
 
-(无)
+从数据库中移除一个 redis-cerberus; 此 API 不能终止 cerberus 进程
 
-## 将空闲节点加入集群作为从节点
-
-URI: /cluster/replicate
+URI: /cluster/delete_proxy
 
 方式: POST Form
 
 参数
 
-* master_host: 主节点地址
-* master_port: 主节点端口 (整数)
-* slave_host: 空闲节点的地址
-* slave_port: 空闲节点的端口 (整数)
-
-返回
-
-(无)
-
-## 退出集群
-
-适用于主节点和从节点; 对主节点使用时, 其不能有从节点.
-
-URI: /cluster/quit
-
-方式: POST Form
-
-参数
-
-* host: 节点地址
-* port: 节点端口 (整数)
-* cluster_id: 集群 ID (整数)
-
-返回
-
-(无)
+* host: 代理的地址
+* port: 代理的端口 (整数)
 
 ## 设置集群信息
 
@@ -183,3 +148,54 @@ URI: /cluster/autojoin
 返回
 
 (无)
+
+# 集群任务 API
+
+以下 API 均仅在集群中新建一个任务; 执行任务需要守护进程一直运行; 若无特别说明, 请求方式均为 POST Form, 均返回空字符串
+
+## 将空闲节点加入集群作为主节点
+
+URI: /cluster/join
+
+参数
+
+* host: 空闲节点的地址
+* port: 空闲节点的端口 (整数)
+* cluster_id: 集群 ID (整数)
+
+## 数据槽位迁移
+
+URI: /cluster/migrate_slots
+
+参数
+
+* src_host: 槽位来源节点地址
+* src_port: 槽位来源节点端口 (整数)
+* dst_host: 槽位目标节点的地址
+* dst_port: 槽位目标节点的端口 (整数)
+* slots: 槽位 (逗号分隔的整数, 如 "0,1,2,3")
+
+请求时, 检查来源节点, 必须在数据库中标记为某个集群的成员; 任务执行时, 来源节点在执行任务时必须持有所有槽位.
+
+## 将空闲节点加入集群作为从节点
+
+URI: /cluster/replicate
+
+参数
+
+* master_host: 主节点地址
+* master_port: 主节点端口 (整数)
+* slave_host: 空闲节点的地址
+* slave_port: 空闲节点的端口 (整数)
+
+## 退出集群
+
+适用于主节点和从节点; 对主节点使用时, 其不能有从节点, 不能有数据 (有数据请先通过迁移槽位 API 将数据迁移到其他节点上).
+
+URI: /cluster/quit
+
+参数
+
+* host: 节点地址
+* port: 节点端口 (整数)
+* cluster_id: 集群 ID (整数)
