@@ -7,8 +7,8 @@
 
 可选依赖
 
-* Influxdb: 0.9rc25 或以上版本
 * Open-falcon
+* Eru
 
 ## 安装依赖
 
@@ -31,7 +31,7 @@
 
 Redis Ctl 采用默认配置 + 环境变量配置 + 调试覆盖配置综合作为运行时配置. 配置项如下
 
-必要参数
+主要参数
 
 * `SERVER_PORT`: Web 程序监听的端口, 默认 5000
 * `MYSQL_HOST`: MySQL 地址, 默认 localhost
@@ -57,9 +57,38 @@ Redis Ctl 采用默认配置 + 环境变量配置 + 调试覆盖配置综合作�
 
 这些配置中, 默认配置会被环境变量配置覆盖, 而环境变量配置会被 override_config.py 中的属性覆盖.
 
+## Open-Falcon 数据统计
+
+使用环境变量配置时, 使用以下环境变量 (必须全部设置)
+
+* `OPEN_FALCON_HOST_QUERY`: 查询地址
+* `OPEN_FALCON_PORT_QUERY`: 查询端口
+* `OPEN_FALCON_HOST_WRITE`: 写入地址
+* `OPEN_FALCON_PORT_WRITE`: 写入端口
+* `OPEN_FALCON_DATABASE`: 数据条目前缀
+
+如果使用 override_config.py 文件, 则定义一个 Python 字典即可. 参见 config.py 中 `OPEN_FALCON` 的定义.
+
+## Algalon 警报
+
+环境变量参数
+
+* `ALGALON_CSRF_TOKEN`
+* `ALGALON_DSN`
+
+使用 override_config.py 文件, 定义一个 Python 字典, 参见 config.py 中 `ALGALON` 的定义.
+
+## Eru 容器部署 Redis 和 Cerberus
+
+环境变量参数以及 override_config.py 文件中的定义
+
+* `ERU_URL`: Eru 地址 (HTTP 地址, 含端口号)
+* `ERU_GROUP`: Eru 机器组名
+* `ERU_NETWORK`: Eru 容器虚拟子网名
+
 # 运行程序
 
-Redis Ctl 分为主进程 (Web) 和守护进程两部分, 两部分通过文件进行通信.
+Redis Ctl 分为 Web 主进程和守护进程两部分, 两部分通过文件进行通信.
 
 启动 Web 进程
 
@@ -73,3 +102,9 @@ Redis Ctl 分为主进程 (Web) 和守护进程两部分, 两部分通过文件�
 
 * 节点状态数据 (如 CPU 使用, 内存消耗量) 不显示, 或节点状态数据在节点被添加后超过 30 秒以后仍然显示为 "等待轮询"
 * 集群后台任务 (如扩容, 迁移数据, 增加从节点) 不执行
+
+在需要清理任务状态时, 需要执行
+
+    python release_task_lock.py
+
+详见[任务及锁](TaskAndLock).
