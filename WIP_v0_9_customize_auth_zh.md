@@ -22,7 +22,7 @@
 
     # 根据用户 ID 渲染一段 HTML; 用户登入后, 此 HTML 将在导航栏显示
     #   - user_id: 用户主键 ID, 不会为空值
-    # 或者, 直接修改 templates/base.html 中 "<li class='nav-current-user'>" 这个标签的内容
+    # 或者, 直接修改 templates/base.html 中 "<li id='nav-current-user'>" 这个标签的内容
     def render_me(self)
 
     # 当前用户是否有效; 返回布尔值

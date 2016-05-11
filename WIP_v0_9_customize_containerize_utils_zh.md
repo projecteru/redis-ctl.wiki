@@ -47,13 +47,15 @@
     #   - host: 指定宿主机; 不指定则随机
     #   - port: 指定端口号
     #   - image: 指定镜像版本; 不指定则由客户端自行决定
+    #   - args, kwargs: 未来此接口可能会扩展, 为了兼容性考量可加上这两个占位参数
     # 返回值为字典, 包括
     #   - version: 镜像版本
     #   - container_id: 容器标识符
     #   - address: 容器网卡地址
     #   - host: 宿主机地址
     #   - created: 创建时间
-    def deploy_redis(self, pod, aof, netmode, cluster=True, host=None, port=6379, image=None)
+    def deploy_redis(self, pod, aof, netmode, cluster=True, host=None, port=6379, image=None,
+                     *args, **kwargs)
 
     # 部署上线代理
     #   - pod: 资源组标识符
@@ -62,8 +64,10 @@
     #   - netmode: 网络模式
     #   - host: 指定宿主机; 不指定则随机
     #   - port: 指定端口号
+    #   - args, kwargs: 未来此接口可能会扩展, 为了兼容性考量可加上这两个占位参数
     # 返回值同 deploy_redis
-    def deploy_proxy(self, pod, threads, read_slave, netmode, host=None, port=8889)
+    def deploy_proxy(self, pod, threads, read_slave, netmode, host=None, port=8889,
+                     *args, **kwargs)
 
     # 删除一些容器
     #   - container_ids: 列表, 每个元素为一个容器标识符

@@ -46,13 +46,15 @@ The client returned from the above function should implement the following membe
     #   - host: specify a resource identifier, by default, None
     #   - port: specify a port number, by default, 6379
     #   - image: specify an image, by default, None
+    #   - *args, **kwargs: placeholders for compatibility; some arguments may be added in the future
     # return a dict object representing info of the deployed container, at least contains
     #   - version: image version
     #   - container_id: container ID
     #   - address: IP address of the container, may be a virtual IP
     #   - host: IP address of the host resource
     #   - created: create time
-    def deploy_redis(self, pod, aof, netmode, cluster=True, host=None, port=6379, image=None)
+    def deploy_redis(self, pod, aof, netmode, cluster=True, host=None, port=6379, image=None,
+                     *args, **kwargs)
 
     # deploy a proxy
     #   - pod: pod identifier
@@ -61,8 +63,10 @@ The client returned from the above function should implement the following membe
     #   - netmode: (same in deploy_redis)
     #   - host: (same in deploy_redis)
     #   - port: (same in deploy_redis)
+    #   - *args, **kwargs: placeholders for compatibility; some arguments may be added in the future
     # returns info of the deployed container, in the same form as deploy_redis
-    def deploy_proxy(self, pod, threads, read_slave, netmode, host=None, port=8889)
+    def deploy_proxy(self, pod, threads, read_slave, netmode, host=None, port=8889,
+                     *args, **kwargs)
 
     # delete containers
     #   - container_ids: a list of container IDs

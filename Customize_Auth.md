@@ -20,7 +20,7 @@ These are the member functions of `RedisCtl` you are going to override
 
     # a piece of HTML as the current user itself, at the naviation bar
     # or you could directly modify templates/base.html, change the template content under elmeent
-    #     "<li class='nav-current-user'>"
+    #     "<li id='nav-current-user'>"
     def render_me(self)
 
     # the validation of current user, the negation of this value determines if a "Login" element appears at the navigation bar
